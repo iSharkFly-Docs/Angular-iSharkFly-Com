@@ -17,6 +17,21 @@ const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const englishSrcDir = path.join(rootDir, 'src');
 
 const EN_PREFIX = '/en';
+const FORUM_URL = 'https://www.isharkfly.com/tag/opensearch';
+const CONTACT_URL = 'https://www.isharkfly.com/t/opensearch/15530';
+const REPO_URL = 'https://github.com/iSharkFly-Docs/opensearch-docs-cn';
+
+// iSharkFly links shown as a dropdown at the end of the nav bar.
+function isharkflyNav(zh: boolean): DefaultTheme.NavItem {
+  return {
+    text: 'iSharkFly',
+    items: [
+      { text: zh ? 'iSharkFly' : 'iSharkFly', link: FORUM_URL },
+      { text: zh ? '文档导航' : 'Docs Portal', link: 'https://docs.isharkfly.com/' },
+      { text: zh ? '本站源码' : 'Source Code', link: 'https://src.sharkdat.com/iSharkFly-Docs/OpenSearch-iSharkFly-Com' },
+    ],
+  };
+}
 
 const zhSidebarText: Record<string, string> = {
   'Introduction': '介绍',
@@ -135,6 +150,7 @@ for (const [key, locale] of Object.entries(site.locales)) {
         { text: '教程', link: `${locale.base}tutorials`, activeMatch: `^${locale.base}tutorials` },
         { text: '参考', link: `${locale.base}errors`, activeMatch: `^${locale.base}(errors|extended-diagnostics|reference/)` },
         { text: 'API', link: `${locale.base}api/`, activeMatch: `^${locale.base}api/` },
+        isharkflyNav(true),
       ],
       sidebar: mapSidebar(locale.sidebar, link => link, text => zhSidebarText[text] ?? text),
     },
@@ -153,6 +169,7 @@ for (const [key, locale] of Object.entries(site.locales)) {
         { text: 'Tutorials', link: `${enBase}tutorials`, activeMatch: `^${enBase}tutorials` },
         { text: 'Reference', link: `${enBase}errors`, activeMatch: `^${enBase}(errors|extended-diagnostics|reference/)` },
         { text: 'API', link: `${enBase}api/`, activeMatch: `^${enBase}api/` },
+        isharkflyNav(true),
       ],
       sidebar: mapSidebar(locale.sidebar, enLink, text => text),
     },
