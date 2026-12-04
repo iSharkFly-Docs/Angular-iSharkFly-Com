@@ -269,6 +269,19 @@ export default defineConfig({
   } as DefaultTheme.Config,
   vite: {
     build: { chunkSizeWarningLimit: 4096 },
+    plugins: [
+      {
+        // 文档工具链安装在 .vitepress/node_modules（独立的 pnpm 项目），不在 site/ 的上级目录里，
+        // 页面（site/**/*.md）编译后 import 的 vue / vue/server-renderer 会解析失败。
+        // 这里把它们改为从 .vitepress/config.mts 的位置解析，其余处理（含 SSR external）照常由 Vite 完成。
+        name: 'resolve-docs-deps-from-vitepress',
+        enforce: 'pre',
+        resolveId(source, importer, options) {
+          if (!importer || importer.includes('/node_modules/') || !/^(vue|vitepress)(\/|$)/.test(source)) return null;
+          return this.resolve(source, fileURLToPath(import.meta.url), { ...options, skipSelf: true });
+        },
+      },
+    ],
     resolve: {
       alias: [
         {
