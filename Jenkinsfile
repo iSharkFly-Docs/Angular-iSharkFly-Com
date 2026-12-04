@@ -15,9 +15,10 @@ pipeline {
     environment {
         PRJ_NAME = 'angular-isharkfly-com'
         // 根目录 package.json 属于 Angular 源码仓库，文档工具链是 .vitepress 下独立的 pnpm 项目
-        //（.vitepress/package.json + pnpm-lock.yaml），所有 pnpm 命令都用 --dir 指向它
+        //（.vitepress/package.json + pnpm-lock.yaml），所有 pnpm 命令都在该目录下执行（dir），
+        // 这样 corepack 才会读取 .vitepress/package.json 的 packageManager 选用正确的 pnpm 版本
         DOCS_DIR = '.vitepress'
-        // 显式指定 wrangler 配置文件。pnpm --dir 会把工作目录切到 .vitepress，所以路径相对 .vitepress
+        // 显式指定 wrangler 配置文件。wrangler 在 .vitepress 下执行，所以路径相对 .vitepress
         WRANGLER_CONFIG = '../wrangler.jsonc'
         // 发布到线上的分支
         RELEASE_BRANCH = 'main'
@@ -41,15 +42,19 @@ pipeline {
                     set -eu
                     corepack enable
                     node --version
-                    pnpm --dir "${DOCS_DIR}" --version
                 '''
+                dir(env.DOCS_DIR) {
+                    sh 'pnpm --version'
+                }
             }
         }
 
         stage('Install') {
             steps {
                 // 只安装文档工具链，不安装根目录 package.json 中的 Angular 源码依赖
-                sh 'pnpm --dir "${DOCS_DIR}" install --frozen-lockfile'
+                dir(env.DOCS_DIR) {
+                    sh 'pnpm install --frozen-lockfile'
+                }
             }
         }
 
@@ -58,7 +63,9 @@ pipeline {
                 echo 'Build VitePress docs ...'
                 // docs:build 先执行 scripts/generate.mjs 和 scripts/sync-zh.mjs，
                 // 再以 16 GB 堆内存构建（默认堆内存及 8 GB 都会内存溢出）
-                sh 'pnpm --dir "${DOCS_DIR}" run docs:build'
+                dir(env.DOCS_DIR) {
+                    sh 'pnpm run docs:build'
+                }
             }
         }
 
@@ -70,8 +77,8 @@ pipeline {
                         'LC_ALL=C.UTF-8',
                         'NO_COLOR=1',
                         'TERM=dumb'
-                    ]) {
-                        def wrangler = "pnpm --dir ${env.DOCS_DIR} exec wrangler"
+                    ]) { dir(env.DOCS_DIR) {
+                        def wrangler = 'pnpm exec wrangler'
 
                         // 部署消息：显示在 Cloudflare 控制台 → Worker → Deployments
                         def shortSha = env.GIT_COMMIT ? env.GIT_COMMIT.take(7) : 'unknown'
@@ -138,7 +145,7 @@ pipeline {
                         """
 
                         echo "Preview URL: https://${previewName}.${env.PREVIEW_DOMAIN}"
-                    }
+                    } }
                 }
             }
         }
