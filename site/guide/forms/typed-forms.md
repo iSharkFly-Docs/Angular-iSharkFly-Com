@@ -90,7 +90,7 @@ const email = new FormControl<string | null>(null);
 email.setValue('angularrox@gmail.com');
 ```
 
-## `FormArray`：动态的同构集合 {#formarray-dynamic-homogenous-collections}
+## `FormArray`：动态的同构集合 {#formarray-dynamic-homogeneous-collections}
 
 `FormArray` 包含一个长度不限的控件列表。它的类型参数对应于每个内部控件的类型：
 

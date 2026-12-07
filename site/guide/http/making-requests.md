@@ -702,6 +702,11 @@ http
 
 :::
 
+::: warning 重要
+当提供 `HttpClient` 的注入器（使用默认的 fetch 后端）被销毁时——例如 SSR 请求被中止，或某个子 `EnvironmentInjector` 被销毁——Angular 会中止进行中的请求，并且不会发出 `complete` 或 `error`。如果你用 `firstValueFrom` 或 `lastValueFrom` 来等待某个请求，返回的 `Promise` 将一直处于未决状态，其后的 `finally` 代码块也不会执行。为了避免泄漏锁或连接等外部资源，请在把 `Observable` 转换为 `Promise` 之前，使用 [`DestroyRef.onDestroy()`](https://angular.dev/api/core/DestroyRef#onDestroy) 注册清理逻辑，或通过管道接入 [`takeUntilDestroyed()`](/ecosystem/rxjs-interop/take-until-destroyed)。
+
+:::
+
 ## 最佳实践 {#best-practices}
 
 虽然可以在组件中直接注入并使用 `HttpClient`，但我们通常建议你创建可复用、可注入的服务（Service），用来隔离和封装数据访问逻辑。例如，下面这个 `UserService` 封装了按 id 请求用户数据的逻辑：

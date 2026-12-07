@@ -60,6 +60,30 @@ bun install -g @angular/cli
 ng new <project-name>
 ```
 
+如果你不想全局安装 Angular CLI，可以跳过上一步，改用包管理器来创建项目。这种方式会替你运行 `ng new`，并支持它的所有选项：
+
+::: code-group
+
+```shell [npm]
+npm init @angular@latest <project-name>
+```
+
+```shell [pnpm]
+pnpm create @angular <project-name>
+```
+
+```shell [yarn]
+yarn create @angular <project-name>
+```
+
+```shell [bun]
+bun create @angular <project-name>
+```
+
+:::
+
+Angular CLI 会作为新项目的本地依赖安装，因此你仍然可以在项目目录中通过包管理器运行它的命令，例如 `npx ng generate component`。
+
 接下来会出现一些项目配置选项。使用方向键和回车键来浏览并选择你想要的选项。
 
 如果你没有特别的偏好，直接按回车键采用默认选项，继续完成设置即可。

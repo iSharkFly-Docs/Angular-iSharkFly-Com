@@ -586,7 +586,7 @@ Angular CLI 自带两种构建配置：`production` 和 `development`。
 | 选项 | 详情 |
 | :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `autoCsp` | 设置为 `true` 时生成基于哈希的内容安全策略（Content Security Policy）；设置为 `{"unsafeEval": true}` 时还会允许 `eval`。参阅[使用 `autoCsp` 对内联脚本进行哈希](/best-practices/security#hash-inline-scripts-with-autocsp)。 |
-| `allowedHosts` | 允许访问服务端应用的主机名。参阅[防范服务端请求伪造（SSRF）](/best-practices/security#preventing-server-side-request-forgery-ssrf)。 |
+| `allowedHosts` | 允许访问服务端应用的主机名（以及可选的端口，例如 `example.com:443` 或 `*.example.com:8443`）。省略端口表示允许该主机的任意端口。参阅[防范服务端请求伪造（SSRF）](/best-practices/security#preventing-server-side-request-forgery-ssrf)。 |
 
 ### 输出路径配置 {#output-path-configuration}
 

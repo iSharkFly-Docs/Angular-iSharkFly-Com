@@ -2,3 +2,6 @@ allowBuilds:
   esbuild: true
   sharp: false
   workerd: false
+# 平铺安装（与 npm 相同）。VitePress SSR 渲染时由 Node 直接加载 @vueuse/core 等间接依赖，
+# pnpm 默认的隔离结构下它们不在 .vitepress/node_modules 顶层，会报 Cannot find package
+nodeLinker: hoisted

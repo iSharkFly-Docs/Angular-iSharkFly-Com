@@ -212,12 +212,12 @@ export class ErrorHandler {
 
 ### 激活事件 {#activation-events}
 
-这些事件发生在激活阶段，此时路由组件正在被实例化和初始化。路由树中的每个路由（包括父路由和子路由）都会触发激活事件。
+路由树中的每个路由（包括父路由和子路由）都会触发这些事件。开始事件在守卫阶段、该路由的守卫运行之前触发；结束事件在该路由激活之后触发。
 
 | 事件                                                     | 说明                                   |
 | --------------------------------------------------------- | --------------------------------------------- |
-| [`ActivationStart`](https://angular.dev/api/router/ActivationStart)           | 在路由激活开始时发生       |
 | [`ChildActivationStart`](https://angular.dev/api/router/ChildActivationStart) | 在子路由激活开始时发生 |
+| [`ActivationStart`](https://angular.dev/api/router/ActivationStart)           | 在路由激活开始时发生       |
 | [`ActivationEnd`](https://angular.dev/api/router/ActivationEnd)               | 在路由激活结束时发生         |
 | [`ChildActivationEnd`](https://angular.dev/api/router/ChildActivationEnd)     | 在子路由激活结束时发生   |
 
