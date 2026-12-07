@@ -163,16 +163,16 @@ gantt
   axisFormat %Lms
   tickInterval 100millisecond
   todayMarker off
-  section Data resolvers (700ms)
-    Parent (200ms)     : 0, 200
-    Child (300ms)      : active, 200, 500
-    Grandchild (200ms) : done, 500, 700
-    Route activates    : milestone, 699, 699
-  section Route resources (300ms)
-    Parent (200ms)     : 0, 200
-    Child (300ms)      : active, 0, 300
-    Grandchild (200ms) : done, 0, 200
-    Route activates    : milestone, 300, 300
+  section 数据解析器（700ms）
+    父路由（200ms）    : 0, 200
+    子路由（300ms）    : active, 200, 500
+    孙路由（200ms）    : done, 500, 700
+    路由激活           : milestone, 699, 699
+  section 路由资源（300ms）
+    父路由（200ms）    : 0, 200
+    子路由（300ms）    : active, 0, 300
+    孙路由（200ms）    : done, 0, 200
+    路由激活           : milestone, 300, 300
 ```
 
 ## 资源继承 {#resource-inheritance}
