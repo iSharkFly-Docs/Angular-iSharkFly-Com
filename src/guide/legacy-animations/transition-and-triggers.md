@@ -153,8 +153,8 @@ These aliases are used by several animation functions.
 
 ```ts
 
-transition ( ':enter', [ … ] ); // alias for void => _
-transition ( ':leave', [ … ] ); // alias for _ => void
+transition ( ':enter', [ … ] ); // alias for void => *
+transition ( ':leave', [ … ] ); // alias for * => void
 
 ```
 

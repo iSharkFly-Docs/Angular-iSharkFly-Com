@@ -19,8 +19,8 @@
 | [`GuardsCheckEnd`](https://angular.dev/api/router/GuardsCheckEnd)             | 在路由器成功完成路由的守卫阶段时触发。                                                                                           |
 | [`ResolveStart`](https://angular.dev/api/router/ResolveStart)                 | 在路由器开始路由的解析阶段时触发。                                                                                                         |
 | [`ResolveEnd`](https://angular.dev/api/router/ResolveEnd)                     | 在路由器成功完成路由的解析阶段时触发。                                                                                          |
-| [`ChildActivationEnd`](https://angular.dev/api/router/ChildActivationEnd)     | 在路由器完成激活某个路由的子路由时触发。                                                                                                      |
 | [`ActivationEnd`](https://angular.dev/api/router/ActivationEnd)               | 在路由器完成激活某个路由时触发。                                                                                                                 |
+| [`ChildActivationEnd`](https://angular.dev/api/router/ChildActivationEnd)     | 在路由器完成激活某个路由的子路由时触发。                                                                                                      |
 | [`NavigationEnd`](https://angular.dev/api/router/NavigationEnd)               | 在导航成功结束时触发。                                                                                                                           |
 | [`NavigationCancel`](https://angular.dev/api/router/NavigationCancel)         | 在导航被取消时触发。当路由守卫（route guard）在导航期间返回 false，或者通过返回 `UrlTree` 或 `RedirectCommand` 进行重定向时，就可能发生这种情况。 |
 | [`NavigationError`](https://angular.dev/api/router/NavigationError)           | 在导航因意外错误而失败时触发。                                                                                                            |

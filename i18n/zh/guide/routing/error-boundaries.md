@@ -176,9 +176,8 @@ export class UserProfile {
 
 当抛出 `RedirectCommand` 时：
 
-1. `RouterOutlet` 会捕获该命令，并发起到指定重定向（redirect）目标的导航。
-2. 如果存在嵌套出口或模板错误边界，Angular 会对该命令去重，确保导航只触发一次。
-3. 在过渡（transition）期间会渲染错误组件（如果已配置）。
+- `RouterOutlet` 会捕获该命令，并发起到指定重定向（redirect）目标的导航。
+- 在过渡（transition）期间会渲染错误组件（如果已配置）。
 
 ::: info 注意
 如果抛出了 `RedirectCommand` 但没有配置 `errorComponent`，路由器会发起导航，并有意吞掉该错误，以免它被全局 `ErrorHandler` 记录为崩溃。

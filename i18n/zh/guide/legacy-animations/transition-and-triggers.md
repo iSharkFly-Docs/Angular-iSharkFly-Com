@@ -153,8 +153,8 @@ animations: [
 
 ```ts
 
-transition ( ':enter', [ … ] ); // void => _ 的别名
-transition ( ':leave', [ … ] ); // _ => void 的别名
+transition ( ':enter', [ … ] ); // void => * 的别名
+transition ( ':leave', [ … ] ); // * => void 的别名
 
 ```
 

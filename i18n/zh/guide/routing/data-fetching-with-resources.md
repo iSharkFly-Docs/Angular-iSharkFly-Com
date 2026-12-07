@@ -141,9 +141,39 @@ resources: (ctx) => ({
 
 ## 并行执行
 
-数据解析器会从父路由到子路由依次执行。如果父路由的解析器耗时 200ms，子路由的解析器耗时 300ms，导航就会被阻塞 500ms。
+数据解析器会从父路由到子路由依次执行。如果父路由的解析器耗时 200ms，子路由的解析器耗时 300ms，孙路由的解析器耗时 200ms，导航就会被阻塞 700ms。
 
 匹配到的路由层级中的路由资源会并发运行，因此同样的导航只需 300ms，即最慢的那个资源所需的时间。依赖祖先路由数据的资源也会立即完成设置，而不必等待；参见[基于祖先资源链接资源](#chaining-a-resource-off-an-ancestor-resource)。
+
+```txt
+---
+displayMode: compact
+config:
+  gantt:
+    useWidth: 860
+    leftPadding: 195
+    rightPadding: 40
+    barHeight: 34
+    barGap: 4
+    fontSize: 14
+    sectionFontSize: 14
+---
+gantt
+  dateFormat x
+  axisFormat %Lms
+  tickInterval 100millisecond
+  todayMarker off
+  section Data resolvers (700ms)
+    Parent (200ms)     : 0, 200
+    Child (300ms)      : active, 200, 500
+    Grandchild (200ms) : done, 500, 700
+    Route activates    : milestone, 699, 699
+  section Route resources (300ms)
+    Parent (200ms)     : 0, 200
+    Child (300ms)      : active, 0, 300
+    Grandchild (200ms) : done, 0, 200
+    Route activates    : milestone, 300, 300
+```
 
 ## 资源继承
 

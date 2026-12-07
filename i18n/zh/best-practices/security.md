@@ -484,7 +484,7 @@ Angular 在请求处理管道中对 `Host`、`Forwarded`、`X-Forwarded-Host`、
 
 ### 配置允许的主机
 
-要允许特定的主机名，你需要把它们添加到允许列表中。这对于确保应用部署后能够正确、安全地运行至关重要。这些模式支持通配符，以便灵活地匹配主机名。
+要允许特定的主机名，你需要把它们添加到允许列表中。这对于确保应用部署后能够正确、安全地运行至关重要。这些模式支持通配符和可选的端口，以便灵活地匹配主机。
 
 你可以在 `angular.json` 中配置 `allowedHosts` 选项：
 
@@ -530,6 +530,16 @@ const nodeAppEngine = new AngularNodeAppEngine({
 ```bash
 export NG_ALLOWED_HOSTS="example.com,*.trusted-example.com"
 ```
+
+#### 限制端口
+
+如果 `allowedHosts` 中的某个条目省略了端口，则允许该主机在任意端口上的请求。要将请求限制在特定端口上，请在条目后追加 `:port`：
+
+- `example.com:443`：只允许 `example.com` 在端口 `443` 上的请求（包括默认的 `https://example.com` 请求）。
+- `*.example.com:8443`：只允许 `example.com` 的任意子域名在端口 `8443` 上的请求。
+- `[::1]:4200`：只允许 IPv6 回环地址在端口 `4200` 上的请求。
+- `localhost:*`：允许 `localhost` 在任意端口上的请求。
+- `*:8443`：允许任意主机在端口 `8443` 上的请求。
 
 ::: warning 重要
 你可以在 `allowedHosts` 中使用 `*` 作为值来允许所有主机名，但通常不建议这样做，因为它存在安全风险。接受任意 Host 请求头可能会让应用暴露于 Host 请求头注入和[服务端请求伪造（SSRF）](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/SSRF)攻击之下。只有当 `Host` 和 `X-Forwarded-Host` 请求头的验证在其他层（例如负载均衡器或反向代理）中进行时，才应该使用这种配置。为了更好的安全性，我们建议尽可能使用明确的允许主机列表。更多细节请参阅 [GHSA-x288-3778-4hhx](https://github.com/angular/angular-cli/security/advisories/GHSA-x288-3778-4hhx)。
