@@ -57,7 +57,7 @@
 
    ```json [projects/my-lib/schematics/ng-add/schema.json (ng-add Schema)]
    {
-     "$schema": "https://json-schema.org/schema",
+     "$schema": "http://json-schema.org/schema",
      "$id": "SchematicsMyLibNgAdd",
      "title": "MyLib ng add Schema",
      "type": "object",
@@ -135,11 +135,10 @@ Angular CLI 会自动安装库的最新版本，而这个示例更进一步，�
    ```json [projects/my-lib/tsconfig.schematics.json (TypeScript Config)]
    {
      "compilerOptions": {
-       "baseUrl": ".",
        "lib": ["es2018", "dom"],
        "declaration": true,
-       "module": "commonjs",
-       "moduleResolution": "node",
+       "module": "node16",
+       "moduleResolution": "node16",
        "noEmitOnError": true,
        "noFallthroughCasesInSwitch": true,
        "noImplicitAny": true,
@@ -152,7 +151,7 @@ Angular CLI 会自动安装库的最新版本，而这个示例更进一步，�
        "skipLibCheck": true,
        "sourceMap": true,
        "target": "es6",
-       "types": ["jasmine", "node"]
+       "types": []
      },
      "include": ["schematics/**/*"],
      "exclude": ["schematics/*/files/**/*"]
@@ -163,6 +162,16 @@ Angular CLI 会自动安装库的最新版本，而这个示例更进一步，�
    | :-------- | :--------------------------------------------------------------------------------------------------------------- |
    | `rootDir` | 指定 `schematics` 文件夹中包含要编译的输入文件。                                                                 |
    | `outDir`  | 映射到库的输出文件夹。默认情况下，它是工作区根目录下的 `dist/my-lib` 文件夹。                                    |
+
+1. 在 `schematics` 文件夹中添加一个 `package.json` 文件，把你的原理图标记为 CommonJS。
+   `ng build` 命令会把你的库输出为 ES 模块（`dist/my-lib/package.json` 中的 `"type": "module"`）。
+   没有这个文件，Node.js 也会把编译后的原理图当作 ES 模块加载。
+
+   ```json [projects/my-lib/schematics/package.json (Module Format)]
+   {
+     "type": "commonjs"
+   }
+   ```
 
 1. 为确保原理图的源文件被编译进库的包中，请在库项目根目录（`projects/my-lib`）的 `package.json` 文件中添加以下脚本。
 
@@ -176,7 +185,7 @@ Angular CLI 会自动安装库的最新版本，而这个示例更进一步，�
      },
      "scripts": {
        "build": "tsc -p tsconfig.schematics.json",
-       "postbuild": "copyfiles schematics/*/schema.json schematics/*/files/** schematics/collection.json ../../dist/my-lib/"
+       "postbuild": "copyfiles schematics/*/schema.json schematics/*/files/** schematics/collection.json schematics/package.json ../../dist/my-lib/"
      },
      "peerDependencies": {
        "@angular/common": "^22.0.0",
@@ -241,7 +250,7 @@ ng generate my-lib:my-service
 
    ```json [projects/my-lib/schematics/my-service/schema.json (Schematic JSON Schema)]
    {
-     "$schema": "https://json-schema.org/schema",
+     "$schema": "http://json-schema.org/schema",
      "$id": "SchematicsMyService",
      "title": "My Service Schema",
      "type": "object",
@@ -312,7 +321,7 @@ ng generate my-lib:my-service
 
    ```ts [projects/my-lib/schematics/my-service/files/__name@dasherize__.service.ts.template (Schematic Template)]
 
-   import { Service } from '@angular/core';
+   import { Service, inject } from '@angular/core';
    import { HttpClient } from '@angular/common/http';
 
    @Service()
@@ -353,7 +362,7 @@ Schematics 框架提供了一个文件模板系统，同时支持路径模板和
      mergeWith,
    } from '@angular-devkit/schematics';
 
-   import {strings, normalize, virtualFs, workspaces} from '@angular-devkit/core';
+   import {strings, normalize, workspaces} from '@angular-devkit/core';
    ```
 
 1. 导入已定义的 schema 接口，它为原理图的选项提供类型信息。
@@ -371,7 +380,7 @@ Schematics 框架提供了一个文件模板系统，同时支持路径模板和
      mergeWith,
    } from '@angular-devkit/schematics';
 
-   import {strings, normalize, virtualFs, workspaces} from '@angular-devkit/core';
+   import {strings, normalize, workspaces} from '@angular-devkit/core';
 
    import {Schema as MyServiceSchema} from './schema';
    ```
@@ -417,18 +426,14 @@ options 是从 `ng generate` 命令传入的选项值。
      mergeWith,
    } from '@angular-devkit/schematics';
 
-   import {strings, normalize, virtualFs, workspaces} from '@angular-devkit/core';
+   import {strings, normalize, workspaces} from '@angular-devkit/core';
 
    import {Schema as MyServiceSchema} from './schema';
 
    function createHost(tree: Tree): workspaces.WorkspaceHost {
      return {
        async readFile(path: string): Promise<string> {
-         const data = tree.read(path);
-         if (!data) {
-           throw new SchematicsException('File not found.');
-         }
-         return virtualFs.fileBufferToString(data);
+         return tree.readText(path);
        },
        async writeFile(path: string, data: string): Promise<void> {
          return tree.overwrite(path, data);
@@ -450,8 +455,6 @@ options 是从 `ng generate` 命令传入的选项值。
      };
    }
    ```
-
-   请务必检查上下文是否存在，并抛出相应的错误。
 
 1. 有了项目名称之后，就可以用它来获取该项目专属的配置信息。
 
@@ -529,18 +532,14 @@ import {
   mergeWith,
 } from '@angular-devkit/schematics';
 
-import {strings, normalize, virtualFs, workspaces} from '@angular-devkit/core';
+import {strings, normalize, workspaces} from '@angular-devkit/core';
 
 import {Schema as MyServiceSchema} from './schema';
 
 function createHost(tree: Tree): workspaces.WorkspaceHost {
   return {
     async readFile(path: string): Promise<string> {
-      const data = tree.read(path);
-      if (!data) {
-        throw new SchematicsException('File not found.');
-      }
-      return virtualFs.fileBufferToString(data);
+      return tree.readText(path);
     },
     async writeFile(path: string, data: string): Promise<void> {
       return tree.overwrite(path, data);

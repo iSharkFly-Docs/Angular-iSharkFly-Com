@@ -70,7 +70,7 @@ const userModel = signal<UserFormModel>({
 ```
 
 ::: warning 重要
-类实例、`Map` 和 `Set` **不能用在结构层中**，尽管 TypeScript 会接受它们。信号表单不会在运行时验证模型的形状，因此框架接受这些值时不会抛出错误，但随后会根据形状的不同以不同的方式产生错误行为：
+类实例、`Map` 和 `Set` **不能用在结构层中**，尽管 TypeScript 会接受它们。信号表单不会在运行时验证模型的形状，因此框架接受这些值时不会抛出错误，但随后会根据形状的不同以不同的方式产生错误行为。下面的列表做了简要说明。
 
 :::
 
@@ -149,7 +149,7 @@ const userModel = signal<UserData>({
 ```
 
 ::: tip 提示
-`<input type=text>` 和 `<textarea>` 等原生文本控件不支持 `null`，请使用 `''` 表示空值。
+`<input type="text">` 和 `<textarea>` 等原生文本控件不支持 `null`，请使用 `''` 表示空值。
 
 :::
 
@@ -201,7 +201,7 @@ export class LoginComponent {
 字段状态为每个字段的值提供响应式信号，适合用来显示特定字段的信息或创建派生状态。
 
 ::: tip 提示
-除了 `value()` 之外，字段状态还包含许多其他信号，例如验证状态（如 valid、invalid、errors）、交互跟踪（如 touched、dirty）以及可见性（如 hidden、disabled）。
+除了 `value()` 之外，字段状态还包含许多其他信号，例如验证状态（如 valid、invalid、errors）、交互跟踪（如 touched、dirty）以及可用性（如 hidden、disabled）。
 
 :::
 
