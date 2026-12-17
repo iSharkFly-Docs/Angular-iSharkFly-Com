@@ -65,7 +65,7 @@ console.log(emailValue); // 当前的 email 字符串
 | **[交互](#interaction-state)**   | `touched()`  | 用户曾聚焦并移出该字段（仅限可交互字段）                           |
 |                                         | `dirty()`    | 用户修改过该字段（仅限可交互字段），即使当前值与初始值相同 |
 | **[可用性](#availability-state)** | `disabled()` | 字段已禁用，且不影响父表单的状态                            |
-|                                         | `hidden()`   | 表示字段应被隐藏；它在模板中是否可见由 `@if` 控制 |
+|                                         | `hidden()`   | 表示字段应被隐藏，且不影响父表单的状态；它在模板中是否可见由 `@if` 控制 |
 |                                         | `readonly()` | 字段为只读，且不影响父表单的状态                            |
 
 借助这些信号，你可以构建能对用户行为做出响应的表单交互体验。下面各节会逐一详细介绍每个类别。
@@ -587,7 +587,7 @@ export class Signup {
   signupModel = signal({email: '', password: ''});
 
   signupForm = form(this.signupModel, (schemaPath) => {
-    email(schemaPath.email);
+    email(schemaPath.email, {message: 'Enter a valid email'});
   });
 }
 ```
