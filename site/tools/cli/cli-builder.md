@@ -38,7 +38,7 @@ Angular 提供了一些构建器，CLI 会在 `ng build`、`ng test` 等命令�
 ### 构建器项目结构 {#builder-project-structure}
 
 构建器位于一个“项目”文件夹中，其结构类似于 Angular 工作区：全局配置文件位于顶层，更具体的配置则与定义行为的代码文件一起放在源码文件夹中。
-例如，你的 `myBuilder` 文件夹可能包含以下文件。
+例如，你的 `my-builder` 文件夹可能包含以下文件。
 
 | 文件                     | 用途                                                                                                      |
 | :----------------------- | :-------------------------------------------------------------------------------------------------------- |
@@ -172,7 +172,7 @@ return {success: true};
 
 ```json [schema.json]
 {
-  "$schema": "https://json-schema.org/schema",
+  "$schema": "http://json-schema.org/schema",
   "type": "object",
   "properties": {
     "source": {
@@ -184,6 +184,11 @@ return {success: true};
   }
 }
 ```
+
+::: tip 提示
+`$schema` 的值是一个标识符，而不是链接，Angular CLI 只认以 `http` 开头的写法。使用 `https` 会让构建器在加载 schema 时报错。
+
+:::
 
 ::: tip 提示
 这只是一个最简单的示例，但使用 schema 进行验证的能力可以非常强大。
@@ -214,10 +219,7 @@ return {success: true};
   "name": "@example/copy-file",
   "version": "1.0.0",
   "description": "Builder for copying files",
-  "builders": "builders.json",
-  "dependencies": {
-    "@angular/build": "^21.2.0"
-  }
+  "builders": "builders.json"
 }
 ```
 
@@ -296,6 +298,48 @@ project:target[:configuration]
 如果你的构建器会调用另一个构建器，它可能需要读取传入的目标字符串。
 可以使用 `@angular-devkit/architect` 中的工具函数 `targetFromTargetString()` 把该字符串解析为对象。
 
+## 构建构建器 {#building-the-builder}
+
+`builders.json` 中的 `implementation` 指向 `./dist/my-builder.js`，因此在构建器运行之前，必须先把 TypeScript 源码编译成 JavaScript。
+把构建器所导入的 `@angular-devkit/architect` 和 `@angular-devkit/core` 安装为构建器的依赖，把 `typescript` 和 `@types/node` 安装为开发依赖。
+
+```shell
+
+npm install @angular-devkit/architect @angular-devkit/core
+npm install --save-dev typescript @types/node
+
+```
+
+然后添加一个 `tsconfig.json`，让它把输出写入 `dist`，并排除测试文件。
+
+```json [tsconfig.json]
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "commonjs",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "outDir": "dist",
+    "rootDir": "src",
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.spec.ts"]
+}
+```
+
+然后在构建器所在的文件夹中编译它。
+
+```shell
+
+npx tsc
+
+```
+
+每次修改后都要重新编译构建器。
+如果 `dist/my-builder.js` 不存在，`ng run` 会以 `Cannot find module` 错误失败。
+
 ## 调度和运行 {#schedule-and-run}
 
 Architect 以异步方式运行构建器。
@@ -332,6 +376,8 @@ npm install @example/copy-file
 
 ```
 
+如果想在不发布构建器的情况下试用它，请参阅[使用未发布的构建器](#using-an-unpublished-builder)。
+
 如果你使用 `ng new builder-test` 创建一个新项目，生成的 `angular.json` 文件大致如下，其中只有默认的构建器配置。
 
 ```json [angular.json]
@@ -366,7 +412,7 @@ npm install @example/copy-file
 这个目标会让构建器复制 `package.json` 文件。
 
 - 我们将为项目的 `architect` 对象添加一个新的目标部分
-- 名为 `copy-package` 的目标使用我们的构建器，也就是你发布为 `@example/copy-file` 的那个构建器。
+- 名为 `copy-package` 的目标使用我们的构建器 `@example/copy-file:copy`。如果该构建器没有发布到 npm，请参阅[使用未发布的构建器](#using-an-unpublished-builder)。
 - options 对象为你定义的两个输入提供了默认值。
   - `source` - 要复制的现有文件。
   - `destination` - 要复制到的路径。
@@ -413,6 +459,48 @@ ng run builder-test:copy-package --destination=package-other.json
 
 这会把文件复制为 `package-other.json`，而不是 `package-copy.json`。
 由于你没有覆盖 _source_ 选项，它仍然会从默认的 `package.json` 文件复制。
+
+### 使用未发布的构建器 {#using-an-unpublished-builder}
+
+你不必发布构建器就可以试用它。
+[编译](#building-the-builder)之后，可以用以下任一方式从本地文件夹使用它。
+
+#### 引用构建器所在的文件夹 {#reference-the-folder-of-the-builder}
+
+用一个从工作区根目录出发的相对路径（以 `./` 或 `../` 开头）代替包名，指向包含构建器 `package.json` 的文件夹。
+对于位于 `my-builder` 文件夹中的构建器，目标如下所示。
+
+```json [angular.json]
+{
+  "projects": {
+    "builder-test": {
+      "architect": {
+        "copy-package": {
+          "builder": "./my-builder:copy",
+          "options": {
+            "source": "package.json",
+            "destination": "package-copy.json"
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+#### 从构建器所在的文件夹安装 {#install-the-builder-from-its-folder}
+
+用 `npm` 安装它，然后像已发布的包一样用包名引用它。
+
+```shell
+
+npm install --save-dev ./my-builder
+
+```
+
+此时目标使用 `"builder": "@example/copy-file:copy"`，如[添加目标](#adding-a-target)中所示。
+
+两种方式下，都使用 `ng run builder-test:copy-package` 运行构建器。
 
 ## 测试构建器 {#testing-a-builder}
 
