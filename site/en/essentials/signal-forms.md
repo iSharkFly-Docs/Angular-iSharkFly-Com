@@ -198,7 +198,7 @@ Text inputs work with various `type` attributes and textareas:
 
 #### Numbers
 
-Number inputs automatically convert between strings and numbers. Clearing the input sets the value to `null`, so use `number | null` for the field's type:
+Number inputs automatically convert between strings and numbers:
 
 ```html
 <!-- Number - automatically converts to number type -->
@@ -207,7 +207,7 @@ Number inputs automatically convert between strings and numbers. Clearing the in
 
 #### Date and time
 
-When the field's value is a string, date inputs use the `YYYY-MM-DD` format and time inputs use the `HH:mm` format:
+Date inputs store values as `YYYY-MM-DD` strings, and time inputs use `HH:mm` format:
 
 ```html
 <!-- Date and time - stores as ISO format strings -->
@@ -215,7 +215,11 @@ When the field's value is a string, date inputs use the `YYYY-MM-DD` format and 
 <input type="time" [formField]="form.eventTime" />
 ```
 
-To work with `Date` objects instead, use `Date | null` for the field's type. Date and time inputs then read and write `Date` objects directly, and clearing the input sets the value to `null`.
+If you need to convert date strings to Date objects, you can do so by passing the field value into `Date()`:
+
+```ts
+const dateObject = new Date(form.eventDate().value());
+```
 
 #### Multiline text
 

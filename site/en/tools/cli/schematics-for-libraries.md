@@ -57,7 +57,7 @@ The following steps define this type of schematic.
 
    ```json [projects/my-lib/schematics/ng-add/schema.json (ng-add Schema)]
    {
-     "$schema": "http://json-schema.org/schema",
+     "$schema": "https://json-schema.org/schema",
      "$id": "SchematicsMyLibNgAdd",
      "title": "MyLib ng add Schema",
      "type": "object",
@@ -135,10 +135,11 @@ To tell the library how to build the schematics, add a `tsconfig.schematics.json
    ```json [projects/my-lib/tsconfig.schematics.json (TypeScript Config)]
    {
      "compilerOptions": {
+       "baseUrl": ".",
        "lib": ["es2018", "dom"],
        "declaration": true,
-       "module": "node16",
-       "moduleResolution": "node16",
+       "module": "commonjs",
+       "moduleResolution": "node",
        "noEmitOnError": true,
        "noFallthroughCasesInSwitch": true,
        "noImplicitAny": true,
@@ -151,7 +152,7 @@ To tell the library how to build the schematics, add a `tsconfig.schematics.json
        "skipLibCheck": true,
        "sourceMap": true,
        "target": "es6",
-       "types": []
+       "types": ["jasmine", "node"]
      },
      "include": ["schematics/**/*"],
      "exclude": ["schematics/*/files/**/*"]
@@ -162,16 +163,6 @@ To tell the library how to build the schematics, add a `tsconfig.schematics.json
    | :-------- | :--------------------------------------------------------------------------------------------------------------- |
    | `rootDir` | Specifies that your `schematics` folder contains the input files to be compiled.                                 |
    | `outDir`  | Maps to the library's output folder. By default, this is the `dist/my-lib` folder at the root of your workspace. |
-
-1. Add a `package.json` file to the `schematics` folder to mark your schematics as CommonJS.
-   The `ng build` command outputs your library as ES modules (`"type": "module"` in `dist/my-lib/package.json`).
-   Without this file, Node.js loads your compiled schematics as ES modules too.
-
-   ```json [projects/my-lib/schematics/package.json (Module Format)]
-   {
-     "type": "commonjs"
-   }
-   ```
 
 1. To make sure your schematics source files get compiled into the library bundle, add the following scripts to the `package.json` file in your library project's root folder \(`projects/my-lib`\).
 
@@ -185,7 +176,7 @@ To tell the library how to build the schematics, add a `tsconfig.schematics.json
      },
      "scripts": {
        "build": "tsc -p tsconfig.schematics.json",
-       "postbuild": "copyfiles schematics/*/schema.json schematics/*/files/** schematics/collection.json schematics/package.json ../../dist/my-lib/"
+       "postbuild": "copyfiles schematics/*/schema.json schematics/*/files/** schematics/collection.json ../../dist/my-lib/"
      },
      "peerDependencies": {
        "@angular/common": "^22.0.0",
@@ -250,7 +241,7 @@ When you add a schematic to the collection, you have to point to it in the colle
 
    ```json [projects/my-lib/schematics/my-service/schema.json (Schematic JSON Schema)]
    {
-     "$schema": "http://json-schema.org/schema",
+     "$schema": "https://json-schema.org/schema",
      "$id": "SchematicsMyService",
      "title": "My Service Schema",
      "type": "object",
@@ -321,7 +312,7 @@ Schematic templates support special syntax to execute code and variable substitu
 
    ```ts [projects/my-lib/schematics/my-service/files/__name@dasherize__.service.ts.template (Schematic Template)]
 
-   import { Service, inject } from '@angular/core';
+   import { Service } from '@angular/core';
    import { HttpClient } from '@angular/common/http';
 
    @Service()
@@ -362,7 +353,7 @@ For details of these data structures and syntax, see the [Schematics README](htt
      mergeWith,
    } from '@angular-devkit/schematics';
 
-   import {strings, normalize, workspaces} from '@angular-devkit/core';
+   import {strings, normalize, virtualFs, workspaces} from '@angular-devkit/core';
    ```
 
 1. Import the defined schema interface that provides the type information for your schematic's options.
@@ -380,7 +371,7 @@ For details of these data structures and syntax, see the [Schematics README](htt
      mergeWith,
    } from '@angular-devkit/schematics';
 
-   import {strings, normalize, workspaces} from '@angular-devkit/core';
+   import {strings, normalize, virtualFs, workspaces} from '@angular-devkit/core';
 
    import {Schema as MyServiceSchema} from './schema';
    ```
@@ -426,14 +417,18 @@ The `Tree` methods give you access to the complete file tree in your workspace, 
      mergeWith,
    } from '@angular-devkit/schematics';
 
-   import {strings, normalize, workspaces} from '@angular-devkit/core';
+   import {strings, normalize, virtualFs, workspaces} from '@angular-devkit/core';
 
    import {Schema as MyServiceSchema} from './schema';
 
    function createHost(tree: Tree): workspaces.WorkspaceHost {
      return {
        async readFile(path: string): Promise<string> {
-         return tree.readText(path);
+         const data = tree.read(path);
+         if (!data) {
+           throw new SchematicsException('File not found.');
+         }
+         return virtualFs.fileBufferToString(data);
        },
        async writeFile(path: string, data: string): Promise<void> {
          return tree.overwrite(path, data);
@@ -455,6 +450,8 @@ The `Tree` methods give you access to the complete file tree in your workspace, 
      };
    }
    ```
+
+   Be sure to check that the context exists and throw the appropriate error.
 
 1. Now that you have the project name, use it to retrieve the project-specific configuration information.
 
@@ -532,14 +529,18 @@ import {
   mergeWith,
 } from '@angular-devkit/schematics';
 
-import {strings, normalize, workspaces} from '@angular-devkit/core';
+import {strings, normalize, virtualFs, workspaces} from '@angular-devkit/core';
 
 import {Schema as MyServiceSchema} from './schema';
 
 function createHost(tree: Tree): workspaces.WorkspaceHost {
   return {
     async readFile(path: string): Promise<string> {
-      return tree.readText(path);
+      const data = tree.read(path);
+      if (!data) {
+        throw new SchematicsException('File not found.');
+      }
+      return virtualFs.fileBufferToString(data);
     },
     async writeFile(path: string, data: string): Promise<void> {
       return tree.overwrite(path, data);

@@ -18,8 +18,8 @@
 
 ```ts
 const orderForm = form(this.orderModel, (schemaPath) => {
-  disabled(schemaPath.couponCode, {when: ({valueOf}) => (valueOf(schemaPath.total) ?? 0) < 50});
-  //~~~~~~ ~~~~~~~~~~~~~~~~~~~~~  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  disabled(schemaPath.couponCode, {when: ({valueOf}) => valueOf(schemaPath.total) < 50});
+  //~~~~~~ ~~~~~~~~~~~~~~~~~~~~~  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   //规则     路径                   响应式逻辑函数
 });
 ```
@@ -98,13 +98,13 @@ import {form, FormField, disabled} from '@angular/forms/signals';
   `,
 })
 export class Order {
-  orderModel = signal<{total: number | null; couponCode: string}>({
+  orderModel = signal({
     total: 25,
     couponCode: '',
   });
 
   orderForm = form(this.orderModel, (schemaPath) => {
-    disabled(schemaPath.couponCode, {when: ({valueOf}) => (valueOf(schemaPath.total) ?? 0) < 50});
+    disabled(schemaPath.couponCode, {when: ({valueOf}) => valueOf(schemaPath.total) < 50});
   });
 }
 ```
@@ -143,7 +143,7 @@ import {form, FormField, disabled} from '@angular/forms/signals';
   `,
 })
 export class Order {
-  orderModel = signal<{total: number | null; couponCode: string}>({
+  orderModel = signal({
     total: 25,
     couponCode: '',
   });
@@ -151,7 +151,7 @@ export class Order {
   orderForm = form(this.orderModel, (schemaPath) => {
     disabled(schemaPath.couponCode, {
       when: ({valueOf}) =>
-        (valueOf(schemaPath.total) ?? 0) < 50 ? 'Order must be $50 or more to use a coupon' : false,
+        valueOf(schemaPath.total) < 50 ? 'Order must be $50 or more to use a coupon' : false,
     });
   });
 }
@@ -175,8 +175,7 @@ orderForm = form(this.orderModel, (schemaPath) => {
       !valueOf(schemaPath.hasAccount) ? 'You must have an account to use promo codes' : false,
   });
   disabled(schemaPath.promoCode, {
-    when: ({valueOf}) =>
-      (valueOf(schemaPath.total) ?? 0) < 25 ? 'Order must be at least $25' : false,
+    when: ({valueOf}) => (valueOf(schemaPath.total) < 25 ? 'Order must be at least $25' : false),
   });
 });
 ```
@@ -553,7 +552,7 @@ import {form, FormField, required, min, max} from '@angular/forms/signals';
   `,
 })
 export class Age {
-  ageModel = signal<{age: number | null}>({age: 0});
+  ageModel = signal({age: 0});
 
   ageForm = form(this.ageModel, (schemaPath) => {
     required(schemaPath.age);
@@ -590,7 +589,7 @@ import {form, FormField, max} from '@angular/forms/signals';
   `,
 })
 export class Inventory {
-  inventoryModel = signal<{item: string; quantity: number | null}>({
+  inventoryModel = signal({
     item: 'widget',
     quantity: 0,
   });

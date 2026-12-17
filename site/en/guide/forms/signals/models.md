@@ -70,7 +70,7 @@ const userModel = signal<UserFormModel>({
 ```
 
 ::: warning IMPORTANT
-Class instances, `Map`, and `Set` are **not supported in the structural layer**, even though TypeScript will accept them. Signal Forms does not validate the model shape at runtime, so the framework accepts these values without throwing, then produces incorrect behavior in different ways depending on shape. See the bullet list below for a brief explanation.
+Class instances, `Map`, and `Set` are **not supported in the structural layer**, even though TypeScript will accept them. Signal Forms does not validate the model shape at runtime, so the framework accepts these values without throwing, then produces incorrect behavior in different ways depending on shape:
 
 :::
 
@@ -149,7 +149,7 @@ const userModel = signal<UserData>({
 ```
 
 ::: tip HELPFUL
-Native text controls like `<input type="text">` and `<textarea>` don't support `null`, use `''` to represent an empty value.
+Native text controls like `<input type=text>` and `<textarea>` don't support `null`, use `''` to represent an empty value.
 
 :::
 
@@ -201,7 +201,7 @@ export class LoginComponent {
 Field state provides reactive signals for each field's value, making it suitable for displaying field-specific information or creating derived state.
 
 ::: tip TIP
-Field state includes many more signals beyond `value()`, such as validation state (e.g., valid, invalid, errors), interaction tracking (e.g., touched, dirty), and availability (e.g., hidden, disabled).
+Field state includes many more signals beyond `value()`, such as validation state (e.g., valid, invalid, errors), interaction tracking (e.g., touched, dirty), and visibility (e.g., hidden, disabled).
 
 :::
 
