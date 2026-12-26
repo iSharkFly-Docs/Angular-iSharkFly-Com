@@ -262,10 +262,23 @@ providers: [
 
 ### 禁用自动生成 srcset
 
-要为单张图片禁用 srcset 的生成，可以在图片上添加 `disableOptimizedSrcset` 属性：
+要为单张图片禁用 srcset 的生成，请在图片上添加 `disableOptimizedSrcset` 属性：
 
 ```html
 <img ngSrc="about.jpg" disableOptimizedSrcset />
+```
+
+你也可以把 `disableOptimizedSrcset` 与预定义的 `[srcset]` 绑定结合使用，例如当后端返回预签名的图片 URL 时。`NgOptimizedImage` 会把 `[srcset]` 的值原样传递给 `<img>` 元素，并在 `priority` 图片的服务端预加载 `<link>` 标签中将其用作 `imagesrcset`：
+
+```html
+<img
+  [ngSrc]="image.src"
+  [srcset]="image.srcset"
+  disableOptimizedSrcset
+  sizes="100vw"
+  priority
+  fill
+/>
 ```
 
 ### 禁用图片延迟加载

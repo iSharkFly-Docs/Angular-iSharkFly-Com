@@ -172,7 +172,7 @@ Angular 就不会再去查找同一服务的其他提供者。
 ## 解析修饰符 {#resolution-modifiers}
 
 可以使用 `optional`、`self`、`skipSelf` 和 `host` 来修改 Angular 的解析行为。
-它们都从 `@angular/core` 导入，在注入服务时用在 [`inject`](https://angular.dev/api/core/inject) 的配置中。
+在注入服务时，把它们作为选项传给 [`inject`](https://angular.dev/api/core/inject)，例如 `inject(FlowerService, {self: true})`。
 
 ### 修饰符的类型 {#types-of-modifiers}
 

@@ -149,7 +149,7 @@ import {Router, RedirectCommand} from '@angular/router';
 
 @Component({
   selector: 'app-account',
-  template: `<p>Account Details</p>`,
+  template: `<p>Account: {{ accountData.value()?.name }}</p>`,
 })
 export class AccountPage {
   private router = inject(Router);
@@ -158,7 +158,7 @@ export class AccountPage {
     loader: async () => {
       const response = await fetch('/api/account');
       if (response.status === 401) {
-        // 未授权时自动重定向到 /login
+        // 模板读取 `accountData.value()` 时重定向到 /login
         throw new RedirectCommand(this.router.parseUrl('/login'));
       }
       return response.json();
@@ -168,6 +168,11 @@ export class AccountPage {
 ```
 
 当在路由组件的构造函数、生命周期钩子（lifecycle hook）或路由资源加载器中抛出 `RedirectCommand` 时，Angular 路由器会拦截该命令，并自动发起到目标 URL 的导航。
+
+::: warning 重要
+组件的 `resource()` 会保存其加载器抛出的错误，并在读取 `value()` 时将其抛出，因此只有模板读取了该值，才会发生重定向。先检查 `hasValue()` 会阻止重定向，因为对于失败的资源，它返回 `false`。此外，在组件渲染期间触发的重定向还需要 [`withErrorBoundaries()`](/guide/routing/error-boundaries#global-error-boundary-configuration)。
+
+:::
 
 ## 后续步骤
 

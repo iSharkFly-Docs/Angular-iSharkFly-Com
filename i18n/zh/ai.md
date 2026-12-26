@@ -50,15 +50,15 @@
 - [动态故事生成器应用](https://github.com/angular/examples/tree/main/genkit-angular-story-generator) —— 学习构建一个由 Genkit、Gemini 和 Imagen 3 驱动的智能体 Angular 应用，它会根据用户交互动态生成故事，并配有精美的图片面板来呈现故事中发生的事件。如果你想尝试更高级的用例，可以从这里开始。
 
   这个示例还配有深入讲解其功能的视频演练：
-  - [观看「Building Agentic Apps with Angular and Genkit live!」](https://youtube.com/live/mx7yZoIa2n4?feature=share)
-  - [观看「Building Agentic Apps with Angular and Genkit live! PT 2」](https://youtube.com/live/YR6LN5_o3B0?feature=share)
+  - [观看「使用 Angular 和 Genkit 现场构建智能体应用！」](https://youtube.com/live/mx7yZoIa2n4?feature=share)
+  - [观看「使用 Angular 和 Genkit 现场构建智能体应用！第 2 部分」](https://youtube.com/live/YR6LN5_o3B0?feature=share)
 
 - [使用 Firebase 和 Google Cloud 构建智能体应用（咖啡师示例）](https://developers.google.com/solutions/learn/agentic-barista) - 学习如何使用 Firebase 和 Google Cloud 构建一个智能体咖啡点单应用。这个示例同时使用了 Firebase AI Logic 和 Genkit。
 
 - [创建动态的服务端驱动 UI](https://github.com/angular/examples/tree/main/dynamic-sdui-app) - 学习构建智能体 Angular 应用，其 UI 视图会根据用户输入在运行时生成。
 
   这个示例还配有深入讲解其功能的视频演练：
-  - [观看「Exploring the future of web apps」](https://www.youtube.com/live/4qargCqOu70?feature=share)
+  - [观看「探索 Web 应用的未来」](https://www.youtube.com/live/4qargCqOu70?feature=share)
 
 ### 使用 Firebase AI Logic 和 Angular 构建 AI 驱动的应用
 

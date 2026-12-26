@@ -244,7 +244,11 @@ http
   .subscribe((event) => {
     switch (event.type) {
       case HttpEventType.DownloadProgress:
-        console.log('Downloaded ' + event.loaded + ' out of ' + event.total + ' bytes');
+        if (event.total !== undefined) {
+          console.log('Downloaded ' + event.loaded + ' out of ' + event.total + ' bytes');
+        } else {
+          console.log('Downloaded ' + event.loaded + ' bytes');
+        }
         break;
       case HttpEventType.Response:
         console.log('Finished downloading!');
@@ -252,6 +256,8 @@ http
     }
   });
 ```
+
+`event.total` 可能为 `undefined`，例如响应是压缩的，或者响应头中没有 `Content-Length`，导致响应体的大小无法事先得知。
 
 ::: warning `observe` 必须是字面量值
 由于 `observe` 的值会影响 `HttpClient` 返回的类型，它必须是字面量类型，而不能是 `string` 类型。

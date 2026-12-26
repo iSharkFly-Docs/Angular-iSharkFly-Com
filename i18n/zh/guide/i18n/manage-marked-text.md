@@ -105,4 +105,4 @@ variableText3 = $localize`:site header|An introduction header for this sample@@i
 ```
 
 [ApiLocalizeInitLocalize]: api/localize/init/$localize '$localize | init - localize - API | Angular'
-[GuideI18nCommonPrepareHowMeaningsControlTextExtractionAndMerges]: guide/i18n/prepare#h1-example 'How meanings control text extraction and merges - Prepare components for translations | Angular'
+[GuideI18nCommonPrepareHowMeaningsControlTextExtractionAndMerges]: guide/i18n/prepare#h1-example '含义如何控制文本提取与合并 - 为翻译准备组件 | Angular'

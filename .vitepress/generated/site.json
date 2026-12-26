@@ -1670,6 +1670,10 @@
                     "link": "/errors/NG01902"
                   },
                   {
+                    "text": "Orphaned array field in signal forms",
+                    "link": "/errors/NG01904"
+                  },
+                  {
                     "text": "Circular Dependency in DI",
                     "link": "/errors/NG0200"
                   },

@@ -28,5 +28,5 @@ import '@angular/common/locales/global/fr';
 
 :::
 
-[CliMain]: cli 'CLI Overview and Command Reference | Angular'
+[CliMain]: cli 'CLI 概览与命令参考 | Angular'
 [CliBuild]: cli/build 'ng build | CLI | Angular'

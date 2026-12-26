@@ -239,4 +239,4 @@ Angular 社区不建议在 Angular 中使用 `--outFile`。
 
 除了配置文件之外，你还可以使用 [`tsc` 命令行选项](https://www.typescriptlang.org/docs/handbook/compiler-options.html)来配置 `ngc`。
 
-[GuideI18nCommonPrepareMarkTextInComponentTemplate]: guide/i18n/prepare#mark-text-in-component-template 'Mark text in component template - Prepare component for translation | Angular'
+[GuideI18nCommonPrepareMarkTextInComponentTemplate]: guide/i18n/prepare#mark-text-in-component-template '在组件模板中标记文本 - 为翻译准备组件 | Angular'

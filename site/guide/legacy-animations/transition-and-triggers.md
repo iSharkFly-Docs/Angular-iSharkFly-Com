@@ -404,7 +404,7 @@ export class OpenClose {
 
 要创建由多个依次运行的步骤组成的动画，可以使用*关键帧*。
 
-Angular 的 `keyframe()` 函数允许在单个时间段内进行多次样式变化。
+Angular 的 `keyframes()` 函数允许在单个时间段内进行多次样式变化。
 例如，按钮可以不淡出，而是在 2 秒的时间段内多次改变颜色。
 
 <img alt="keyframes" src="/assets/images/guide/animations/keyframes-500.png">

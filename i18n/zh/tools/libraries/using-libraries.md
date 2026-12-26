@@ -159,11 +159,11 @@ interface JQuery {
 ```
 
 [CliUpdate]: cli/update 'ng update | CLI |Angular'
-[GuideNpmPackages]: reference/configs/npm-packages 'Workspace npm dependencies | Angular'
-[GuideWorkspaceConfig]: reference/configs/workspace-config 'Angular workspace configuration | Angular'
-[Resources]: resources 'Explore Angular Resources | Angular'
+[GuideNpmPackages]: reference/configs/npm-packages '工作区 npm 依赖 | Angular'
+[GuideWorkspaceConfig]: reference/configs/workspace-config 'Angular 工作区配置 | Angular'
+[Resources]: resources '探索 Angular 资源 | Angular'
 [AngularMaterialMain]: https://material.angular.dev 'Angular Material | Angular'
-[AngularUpdateMain]: /update-guide 'Angular Update Guide | Angular'
+[AngularUpdateMain]: /update-guide 'Angular 升级指南 | Angular'
 [GetbootstrapDocs40GettingStartedIntroduction]: https://getbootstrap.com/docs/4.0/getting-started/introduction 'Introduction | Bootstrap'
 [NpmjsMain]: https://www.npmjs.com 'npm'
 [YarnpkgMain]: https://yarnpkg.com ' Yarn'

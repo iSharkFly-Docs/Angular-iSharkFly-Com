@@ -156,7 +156,7 @@ import {Router, RedirectCommand} from '@angular/router';
 
 @Component({
   selector: 'app-user-profile',
-  template: `...`,
+  template: `<p>Name: {{ userData.value()?.name }}</p>`,
 })
 export class UserProfile {
   private router = inject(Router);
@@ -165,7 +165,7 @@ export class UserProfile {
     loader: async () => {
       const response = await fetch('/api/user');
       if (response.status === 401) {
-        // Automatically redirects to /login when unauthorized
+        // Redirects to /login once the template reads `userData.value()`
         throw new RedirectCommand(this.router.parseUrl('/login'));
       }
       return response.json();
@@ -173,6 +173,8 @@ export class UserProfile {
   });
 }
 ```
+
+A component `resource()` stores the error from its loader and throws it when `value()` is read, so the redirect only happens if the template reads the value. Checking `hasValue()` first prevents the redirect, because it returns `false` for a failed resource.
 
 When a `RedirectCommand` is thrown:
 
@@ -188,7 +190,7 @@ If a `RedirectCommand` is thrown and no `errorComponent` is configured, the rout
 
 It is helpful to understand the distinction between **view-layer errors** and **navigation pipeline errors**:
 
-- **View-layer errors (Error boundaries)**: Occur inside component constructors, dependency injection, lifecycle hooks (`ngOnInit`), template expressions, and component `resource()` loaders. These are caught by `RouterOutlet` and display the `errorComponent`.
+- **View-layer errors (Error boundaries)**: Occur inside component constructors, dependency injection, lifecycle hooks (`ngOnInit`), and template expressions, including reading the `value()` of a failed `resource()`. These are caught by `RouterOutlet` and display the `errorComponent`.
 - **Navigation pipeline errors (`NavigationError`)**: Occur before route activation, such as failing `canActivate` / `canMatch` guards or route `resolve` data functions. These halt the navigation transition before reaching the outlet and can be customized using `withNavigationErrorHandler`.
 
 ::: info NOTE

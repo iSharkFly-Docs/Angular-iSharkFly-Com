@@ -83,7 +83,7 @@ export const locale = (typeof $localize !== 'undefined' && $localize.locale) || 
 - [根据语言环境格式化数据](/guide/i18n/format-data-locale)
 
 
-[GuideWorkspaceConfig]: reference/configs/workspace-config 'Angular workspace configuration | Angular'
+[GuideWorkspaceConfig]: reference/configs/workspace-config 'Angular 工作区配置 | Angular'
 [GithubAngularAngularTreeMasterPackagesCommonLocales]: https://github.com/angular/angular/tree/main/packages/common/locales 'angular/packages/common/locales | angular/angular | GitHub'
 [RfcEditorInfoBcp47]: https://www.rfc-editor.org/info/bcp47 'BCP 47 | RFC Editor'
 [UnicodeCldrDevelopmentCoreSpecification]: https://cldr.unicode.org/index/cldr-spec 'Core Specification | Unicode CLDR Project'

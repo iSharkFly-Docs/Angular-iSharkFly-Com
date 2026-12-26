@@ -8,7 +8,13 @@
 <a id="report-issues"></a>
 
 ::: tip 报告漏洞
-Angular 是 Google [开源软件漏洞奖励计划](https://bughunters.google.com/about/rules/6521337925468160/google-open-source-software-vulnerability-reward-program-rules)的一部分。如果发现 Angular 中的漏洞，请在 [https://bughunters.google.com](https://bughunters.google.com/report) 提交报告。
+要报告 Angular 的安全漏洞，请在相关仓库中使用 GitHub 私密漏洞报告（Private Vulnerability Reporting），以便在公开披露之前协调修复和发布安全公告。请勿为安全漏洞公开提交 issue 或 pull request。
+
+- Angular 框架（`angular/angular`）：[报告漏洞](https://github.com/angular/angular/security/advisories/new)（[安全策略](https://github.com/angular/angular/blob/main/SECURITY.md)）
+- Angular CLI 和 `@angular/ssr`（`angular/angular-cli`）：[报告漏洞](https://github.com/angular/angular-cli/security/advisories/new)（[安全策略](https://github.com/angular/angular-cli/blob/main/SECURITY.md)）
+- Angular Material、CDK 和 Aria（`angular/components`）：[报告漏洞](https://github.com/angular/components/security/advisories/new)（[安全策略](https://github.com/angular/components/blob/main/SECURITY.md)）
+
+Google 的[开源软件漏洞奖励计划](https://bughunters.google.com/about/rules/open-source/google-open-source-software-vulnerability-reward-program-rules)目前暂停了针对产品漏洞的奖励，但供应链漏洞报告仍可[在此提交](https://bughunters.google.com/report)。
 
 关于 Google 如何处理安全问题的更多信息，请参阅 [Google 的安全理念](https://www.google.com/about/appsecurity)。
 :::
@@ -227,7 +233,12 @@ bootstrapApplication(AppComponent, {
 :::
 
 ::: info 注意
-如果你想[内联应用的关键 CSS](/tools/cli/build#critical-css-inlining)，就不能使用 `CSP_NONCE` 令牌，而应该优先使用[工作区配置](/reference/configs/workspace-config#extra-build-and-test-options)中的 `security.autoCsp` 选项，或者在应用的根元素上设置 `ngCspNonce` 属性。
+如果你想[内联应用的关键 CSS](/tools/cli/build#critical-css-inlining)，就不能使用 `CSP_NONCE` 令牌。请改为在应用的根元素上设置 `ngCspNonce` 属性（`style-src` 和 `script-src` 中使用相同的 nonce），或者，如果无法为每个请求生成 nonce，请参阅[没有按响应生成 nonce 的静态托管](#static-hosting-without-per-response-nonces)（`security.autoCsp` 只会为内联脚本计算哈希，而不包括样式）。
+
+:::
+
+::: info 注意
+如果你使用服务端渲染，请在应用的根元素上设置 `ngCspNonce` 属性，而不是依赖 `CSP_NONCE` 令牌。该令牌只作用于 Angular 在运行时创建的元素，不作用于 Angular CLI 在构建时添加到 HTML 中的脚本，例如[事件重放](/guide/hydration#capturing-and-replaying-events)脚本。如果要为每个请求使用唯一的 nonce，请将 `ngCspNonce` 设置为占位符，并让服务器或边缘层在每个响应中把它替换为 CSP 响应头中的 nonce。
 
 :::
 
@@ -349,7 +360,7 @@ Content-Security-Policy: trusted-types angular angular#bundler; require-trusted-
 ::: tip 社区贡献
 要进一步了解如何排查可信类型配置的问题，下面的资源可能会有帮助：
 
-[Prevent DOM-based cross-site scripting vulnerabilities with Trusted Types](https://web.dev/trusted-types/#how-to-use-trusted-types)
+[使用 Trusted Types 防止基于 DOM 的跨站脚本漏洞](https://web.dev/trusted-types/#how-to-use-trusted-types)
 :::
 
 ### 使用 AOT 模板编译器
@@ -403,7 +414,7 @@ Angular 内置了对两种常见 HTTP 漏洞的防护支持：跨站请求伪造
 
 `HttpClient` 支持一种用于防范 XSRF 攻击的[常见机制](https://en.wikipedia.org/wiki/Cross-site_request_forgery#Cookie-to-header_token)。在执行 HTTP 请求时，一个拦截器会从 Cookie（默认是 `XSRF-TOKEN`）中读取令牌，并把它设置为 HTTP 请求头 `X-XSRF-TOKEN`。由于只有在你的域名下运行的代码才能读取这个 Cookie，后端就可以确定这个 HTTP 请求来自你的客户端应用，而不是攻击者。
 
-默认情况下，拦截器会在所有发往相对 URL 和同源 URL 的变更类请求（例如 `POST`）上发送这个请求头，但不会在 `GET` 或 `HEAD` 请求上发送。
+默认情况下，拦截器会在所有发往相对 URL 和同源 URL 的变更类请求（例如 `POST`）上发送这个请求头，但不会在 `GET`、`HEAD` 或 `QUERY` 请求上发送。
 
 ::: tip 为什么不保护 GET 请求？
 只有能改变后端状态的请求才需要 CSRF 防护。CSRF 攻击本质上是跨域的，而 Web 的[同源策略](https://developer.mozilla.org/docs/Web/Security/Same-origin_policy)会阻止攻击页面获取经过身份验证的 `GET` 请求的结果。

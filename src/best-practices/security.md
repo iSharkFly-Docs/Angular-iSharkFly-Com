@@ -8,7 +8,13 @@ For more information about the attacks and mitigations described below, see the 
 <a id="report-issues"></a>
 
 ::: tip Reporting vulnerabilities
-Angular is part of Google [Open Source Software Vulnerability Reward Program](https://bughunters.google.com/about/rules/6521337925468160/google-open-source-software-vulnerability-reward-program-rules). For vulnerabilities in Angular, please submit your report at [https://bughunters.google.com](https://bughunters.google.com/report).
+To report a security vulnerability in Angular, use GitHub Private Vulnerability Reporting on the relevant repository so fixes and advisories can be coordinated before public disclosure. Do not open public issues or pull requests for security vulnerabilities.
+
+- Angular Framework (`angular/angular`): [Report a vulnerability](https://github.com/angular/angular/security/advisories/new) ([security policy](https://github.com/angular/angular/blob/main/SECURITY.md))
+- Angular CLI and `@angular/ssr` (`angular/angular-cli`): [Report a vulnerability](https://github.com/angular/angular-cli/security/advisories/new) ([security policy](https://github.com/angular/angular-cli/blob/main/SECURITY.md))
+- Angular Material, CDK, and Aria (`angular/components`): [Report a vulnerability](https://github.com/angular/components/security/advisories/new) ([security policy](https://github.com/angular/components/blob/main/SECURITY.md))
+
+Google's [Open Source Software Vulnerability Reward Program](https://bughunters.google.com/about/rules/open-source/google-open-source-software-vulnerability-reward-program-rules) is currently paused for product vulnerabilities, though supply chain vulnerability reports can still be submitted [here](https://bughunters.google.com/report).
 
 For more information about how Google handles security issues, see [Google's security philosophy](https://www.google.com/about/appsecurity).
 :::
@@ -228,7 +234,12 @@ To maintain the "one-time-use" integrity of a nonce, it should ideally be genera
 :::
 
 ::: info NOTE
-If you want to [inline the critical CSS](/tools/cli/build#critical-css-inlining) of your application, you can not use the `CSP_NONCE` token, and should prefer the `security.autoCsp` option in the [workspace configuration](/reference/configs/workspace-config#extra-build-and-test-options) or set the `ngCspNonce` attribute on the root application element.
+If you want to [inline the critical CSS](/tools/cli/build#critical-css-inlining) of your application, you cannot use the `CSP_NONCE` token. Set the `ngCspNonce` attribute on the root application element instead (using the same nonce in both `style-src` and `script-src`), or see [Static hosting without per-response nonces](#static-hosting-without-per-response-nonces) if you cannot generate per-request nonces (`security.autoCsp` only hashes inline scripts, not styles).
+
+:::
+
+::: info NOTE
+If you use server-side rendering, set the `ngCspNonce` attribute on the root application element instead of relying on the `CSP_NONCE` token. The token only applies to elements that Angular creates at runtime, not to scripts the Angular CLI adds to the HTML at build time, such as the [event replay](/guide/hydration#capturing-and-replaying-events) script. To use a unique nonce per request, set `ngCspNonce` to a placeholder and have your server or edge layer replace it in each response with the nonce from the CSP header.
 
 :::
 
@@ -404,7 +415,7 @@ The malicious code on `evil.com` can't.
 
 `HttpClient` supports a [common mechanism](https://en.wikipedia.org/wiki/Cross-site_request_forgery#Cookie-to-header_token) used to prevent XSRF attacks. When performing HTTP requests, an interceptor reads a token from a cookie, by default `XSRF-TOKEN`, and sets it as an HTTP header, `X-XSRF-TOKEN`. Because only code that runs on your domain could read the cookie, the backend can be certain that the HTTP request came from your client application and not an attacker.
 
-By default, an interceptor sends this header on all mutating requests (such as `POST`) to relative and same origin URLs, but not on `GET` or `HEAD` requests.
+By default, an interceptor sends this header on all mutating requests (such as `POST`) to relative and same origin URLs, but not on `GET`, `HEAD`, or `QUERY` requests.
 
 ::: tip Why not protect GET requests?
 CSRF protection is only needed for requests that can change state on the backend. By their nature, CSRF attacks cross domain boundaries, and the web's [same-origin policy](https://developer.mozilla.org/docs/Web/Security/Same-origin_policy) will prevent an attacking page from retrieving the results of authenticated `GET` requests.

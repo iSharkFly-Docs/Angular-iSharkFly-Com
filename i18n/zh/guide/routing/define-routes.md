@@ -359,7 +359,7 @@ export const routes: Routes = [
 ];
 ```
 
-要进一步了解如何配置错误回退以及重试失败的路由，请参阅[错误边界指南](/guide/routing/error-boundaries)。
+`errorComponent` 只有在你把 `withErrorBoundaries()` 添加到 `provideRouter` 之后才会生效。要进一步了解如何配置错误回退，请参阅[错误边界指南](/guide/routing/error-boundaries)。
 
 ## 嵌套路由
 
