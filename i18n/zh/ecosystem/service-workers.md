@@ -102,8 +102,8 @@ IE 和 Opera Mini 等浏览器不支持 Service Worker。
 
 更多建议和示例，请参阅：
 
-- [Precaching with Angular Service Worker](https://web.dev/precaching-with-the-angular-service-worker)
-- [Creating a PWA with Angular CLI](https://web.dev/creating-pwa-with-angular-cli)
+- [使用 Angular Service Worker 进行预缓存](https://web.dev/precaching-with-the-angular-service-worker)
+- [使用 Angular CLI 创建 PWA](https://web.dev/creating-pwa-with-angular-cli)
 
 
 ## 下一步

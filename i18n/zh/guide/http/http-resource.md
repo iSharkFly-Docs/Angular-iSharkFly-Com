@@ -4,7 +4,7 @@
 
 关于 Angular 的 `resource` 模式的更多信息，请参阅[使用 `resource` 实现异步响应](/guide/signals/resource)。
 
-## `Using httpResource`
+## 使用 `httpResource`
 
 ::: tip 提示
 `httpResource` 使用全局可用的 `HttpClient`。只有当你需要配置 HTTP 功能（例如拦截器或 XSRF 选项）时，才需要使用 `provideHttpClient(...)`。详情请参阅[配置 HttpClient](/guide/http/setup)。

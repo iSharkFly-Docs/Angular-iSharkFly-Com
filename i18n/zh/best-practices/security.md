@@ -360,7 +360,7 @@ Content-Security-Policy: trusted-types angular angular#bundler; require-trusted-
 ::: tip 社区贡献
 要进一步了解如何排查可信类型配置的问题，下面的资源可能会有帮助：
 
-[Prevent DOM-based cross-site scripting vulnerabilities with Trusted Types](https://web.dev/trusted-types/#how-to-use-trusted-types)
+[使用 Trusted Types 防止基于 DOM 的跨站脚本漏洞](https://web.dev/trusted-types/#how-to-use-trusted-types)
 :::
 
 ### 使用 AOT 模板编译器

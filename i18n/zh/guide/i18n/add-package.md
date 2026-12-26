@@ -32,6 +32,6 @@ ng add @angular/localize
 - [通过 ID 引用语言环境](/guide/i18n/locale-id)
 
 
-[CliMain]: cli 'CLI Overview and Command Reference | Angular'
-[GuideNpmPackages]: reference/configs/npm-packages 'Workspace npm dependencies | Angular'
+[CliMain]: cli 'CLI 概览与命令参考 | Angular'
+[GuideNpmPackages]: reference/configs/npm-packages '工作区 npm 依赖 | Angular'
 [GuideTsConfig]: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html 'TypeScript Configuration'

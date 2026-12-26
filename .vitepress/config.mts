@@ -13,7 +13,10 @@ const siteFile = path.join(path.dirname(fileURLToPath(import.meta.url)), 'genera
 if (!fs.existsSync(siteFile))
   throw new Error('Run "npm run generate" first. The file .vitepress/generated/site.json is missing.');
 const site: { locales: Record<string, GeneratedLocale> } = JSON.parse(fs.readFileSync(siteFile, 'utf8'));
-const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const configDir = path.dirname(fileURLToPath(import.meta.url));
+// Chinese labels for sidebar pages, keyed by the English text in scripts/nav.json.
+const zhSidebarLabels: Record<string, string> = JSON.parse(fs.readFileSync(path.join(configDir, 'zh-sidebar-labels.json'), 'utf8'));
+const rootDir = path.resolve(configDir, '..');
 const englishSrcDir = path.join(rootDir, 'src');
 
 const EN_PREFIX = '/en';
@@ -70,6 +73,11 @@ const zhSidebarText: Record<string, string> = {
   'Extended Diagnostics': '扩展诊断',
   'Configurations': '配置',
   'Migrations': '迁移',
+  'Deferrable views tutorial': '可延迟视图教程',
+  'Build your first Angular app': '构建你的第一个 Angular 应用',
+  'Welcome to the Angular tutorial': '欢迎学习 Angular 教程',
+  'Learn Angular Signal Forms': '学习 Angular 信号表单',
+  'Learn Angular signals': '学习 Angular 信号',
 };
 
 function enLink(link: string) {
@@ -80,10 +88,11 @@ function mapSidebar(
   sidebar: DefaultTheme.SidebarMulti,
   mapLink: (link: string) => string,
   mapGroupText: (text: string) => string,
+  mapPageText: (text: string) => string = text => text,
 ): DefaultTheme.SidebarMulti {
   const mapItems = (items: DefaultTheme.SidebarItem[]): DefaultTheme.SidebarItem[] => items.map(item => ({
     ...item,
-    ...(item.items ? { text: mapGroupText(item.text ?? ''), items: mapItems(item.items) } : {}),
+    ...(item.items ? { text: mapGroupText(item.text ?? ''), items: mapItems(item.items) } : { text: mapPageText(item.text ?? '') }),
     ...(item.link ? { link: mapLink(item.link) } : {}),
   }));
   return Object.fromEntries(Object.entries(sidebar).map(([key, value]) => [
@@ -152,7 +161,12 @@ for (const [key, locale] of Object.entries(site.locales)) {
         { text: 'API', link: `${locale.base}api/`, activeMatch: `^${locale.base}api/` },
         isharkflyNav(true),
       ],
-      sidebar: mapSidebar(locale.sidebar, link => link, text => zhSidebarText[text] ?? text),
+      sidebar: mapSidebar(
+        locale.sidebar,
+        link => link,
+        text => zhSidebarText[text] ?? text,
+        text => zhSidebarLabels[text] ?? text,
+      ),
     },
   };
 

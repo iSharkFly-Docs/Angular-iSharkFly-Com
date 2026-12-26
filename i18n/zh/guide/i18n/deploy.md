@@ -189,5 +189,5 @@ CLI 不会为 `**` 通配符路由预渲染页面。
 请配置你的托管服务，使其提供与缺失 URL 的语言环境路径相匹配的页面，例如在 Nginx 中使用 `error_page`，在 Apache 中使用 `ErrorDocument`。
 
 [CliBuild]: cli/build 'ng build | CLI | Angular'
-[GuideDeployment]: tools/cli/deployment 'Deployment | Angular'
-[GuideWorkspaceConfig]: reference/configs/workspace-config 'Angular workspace configuration | Angular'
+[GuideDeployment]: tools/cli/deployment '部署 | Angular'
+[GuideWorkspaceConfig]: reference/configs/workspace-config 'Angular 工作区配置 | Angular'

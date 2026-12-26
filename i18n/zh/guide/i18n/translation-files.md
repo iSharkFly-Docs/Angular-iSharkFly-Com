@@ -58,8 +58,8 @@ ng extract-i18n --output-path src/locale
 | :----------------- | :--------------------------------------------------------------------------------------------------------------- | :---------------- |
 | ARB                | [Application Resource Bundle][GithubGoogleAppResourceBundleWikiApplicationresourcebundlespecification]           | `.arb`            |
 | JSON               | [JavaScript Object Notation][JsonMain]                                                                           | `.json`           |
-| XLIFF 1.2          | [XML Localization Interchange File Format, version 1.2][OasisOpenDocsXliffXliffCoreXliffCoreHtml]                | `.xlf`            |
-| XLIFF 2            | [XML Localization Interchange File Format, version 2][OasisOpenDocsXliffXliffCoreV20Cos01XliffCoreV20Cose01Html] | `.xlf`            |
+| XLIFF 1.2          | [XML 本地化交换文件格式 1.2 版][OasisOpenDocsXliffXliffCoreXliffCoreHtml]                | `.xlf`            |
+| XLIFF 2            | [XML 本地化交换文件格式 2 版][OasisOpenDocsXliffXliffCoreV20Cos01XliffCoreV20Cose01Html] | `.xlf`            |
 | XMB                | [XML Message Bundle][UnicodeCldrDevelopmentDevelopmentProcessDesignProposalsXmb]                                 | `.xmb` \(`.xtb`\) |
 
 使用 `--format` 命令选项显式指定翻译格式。
@@ -312,18 +312,18 @@ Angular 会把该表达式提取为两个翻译单元。
 - [把翻译合并到应用中](/guide/i18n/merge)
 
 
-[CliMain]: cli 'CLI Overview and Command Reference | Angular'
+[CliMain]: cli 'CLI 概览与命令参考 | Angular'
 [CliExtractI18n]: cli/extract-i18n 'ng extract-i18n | CLI | Angular'
-[GuideI18nCommonPrepare]: guide/i18n/prepare 'Prepare component for translation | Angular'
-[GuideI18nCommonPrepareAddHelpfulDescriptionsAndMeanings]: guide/i18n/prepare#add-helpful-descriptions-and-meanings 'Add helpful descriptions and meanings - Prepare component for translation | Angular'
-[GuideI18nCommonTranslationFilesCreateATranslationFileForEachLanguage]: guide/i18n/translation-files#create-a-translation-file-for-each-language 'Create a translation file for each language - Work with translation files | Angular'
-[GuideI18nCommonTranslationFilesExtractTheSourceLanguageFile]: guide/i18n/translation-files#extract-the-source-language-file 'Extract the source language file - Work with translation files | Angular'
-[GuideI18nCommonTranslationFilesTranslateAlternateExpressions]: guide/i18n/translation-files#translate-alternate-expressions 'Translate alternate expressions - Work with translation files | Angular'
-[GuideI18nCommonTranslationFilesTranslateEachTranslationFile]: guide/i18n/translation-files#translate-each-translation-file 'Translate each translation file - Work with translation files | Angular'
-[GuideI18nCommonTranslationFilesTranslateNestedExpressions]: guide/i18n/translation-files#translate-nested-expressions 'Translate nested expressions - Work with translation files | Angular'
-[GuideI18nCommonTranslationFilesTranslatePlurals]: guide/i18n/translation-files#translate-plurals 'Translate plurals - Work with translation files | Angular'
-[GuideI18nExample]: guide/i18n/example 'Example Angular Internationalization application | Angular'
-[GuideI18nOptionalManageMarkedText]: guide/i18n/manage-marked-text 'Manage marked text with custom IDs | Angular'
+[GuideI18nCommonPrepare]: guide/i18n/prepare '为翻译准备组件 | Angular'
+[GuideI18nCommonPrepareAddHelpfulDescriptionsAndMeanings]: guide/i18n/prepare#add-helpful-descriptions-and-meanings '添加有用的描述与含义 - 为翻译准备组件 | Angular'
+[GuideI18nCommonTranslationFilesCreateATranslationFileForEachLanguage]: guide/i18n/translation-files#create-a-translation-file-for-each-language '为每种语言创建翻译文件 - 使用翻译文件 | Angular'
+[GuideI18nCommonTranslationFilesExtractTheSourceLanguageFile]: guide/i18n/translation-files#extract-the-source-language-file '提取源语言文件 - 使用翻译文件 | Angular'
+[GuideI18nCommonTranslationFilesTranslateAlternateExpressions]: guide/i18n/translation-files#translate-alternate-expressions '翻译备选表达式 - 使用翻译文件 | Angular'
+[GuideI18nCommonTranslationFilesTranslateEachTranslationFile]: guide/i18n/translation-files#translate-each-translation-file '翻译每个翻译文件 - 使用翻译文件 | Angular'
+[GuideI18nCommonTranslationFilesTranslateNestedExpressions]: guide/i18n/translation-files#translate-nested-expressions '翻译嵌套表达式 - 使用翻译文件 | Angular'
+[GuideI18nCommonTranslationFilesTranslatePlurals]: guide/i18n/translation-files#translate-plurals '翻译复数形式 - 使用翻译文件 | Angular'
+[GuideI18nExample]: guide/i18n/example 'Angular 国际化示例应用 | Angular'
+[GuideI18nOptionalManageMarkedText]: guide/i18n/manage-marked-text '使用自定义 ID 管理已标记的文本 | Angular'
 [GithubGoogleAppResourceBundleWikiApplicationresourcebundlespecification]: https://github.com/google/app-resource-bundle/wiki/ApplicationResourceBundleSpecification 'ApplicationResourceBundleSpecification | google/app-resource-bundle | GitHub'
 [GithubUnicodeOrgCldrStagingChartsLatestSupplementalLanguagePluralRulesHtml]: https://cldr.unicode.org/index/cldr-spec/plural-rules 'Language Plural Rules - CLDR Charts | Unicode | GitHub'
 [JsonMain]: https://www.json.org 'Introducing JSON | JSON'
