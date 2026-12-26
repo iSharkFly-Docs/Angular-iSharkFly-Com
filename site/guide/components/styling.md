@@ -57,7 +57,7 @@ export class ProfilePhoto { }
 ### ViewEncapsulation.Emulated {#viewencapsulation-emulated}
 
 默认情况下，Angular 使用模拟封装，使组件的样式只作用于
-该组件模板（Template）中定义的元素。在这种模式下，框架会为每个组件实例生成一个唯一的 HTML 属性，
+该组件模板（Template）中定义的元素。在这种模式下，框架会为每个组件定义生成一个唯一的 HTML 属性，
 把该属性添加到组件模板中的元素上，
 并把该属性插入到组件样式中定义的 CSS 选择器（Selector）里。
 
@@ -142,9 +142,7 @@ Angular 不支持在 style 元素内部使用绑定（Binding）。
 
 ## 引用外部样式文件 {#referencing-external-style-files}
 
-组件模板可以
-使用 [`<link>` 元素](https://developer.mozilla.org/docs/Web/HTML/Element/link)来
-引用 CSS 文件。此外，你的 CSS 也可以
+你的 CSS 可以
 使用 [`@import` at-rule](https://developer.mozilla.org/docs/Web/CSS/@import) 来引用
 CSS 文件。Angular 会把这些引用视为*外部*样式。外部样式不受
 模拟视图封装的影响。

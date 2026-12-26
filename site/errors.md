@@ -47,12 +47,16 @@
 | `NG01055` | [`formControlName` 缺少对应的控件](/errors/NG01055)                                   |
 | `NG01101` | [异步验证器的返回类型错误](/errors/NG01101)                                           |
 | `NG01203` | [缺少值访问器](/errors/NG01203)                                                       |
+| `NG01354` | [子组件中的 NgModel 无法访问父表单](/errors/NG01354)                                  |
 | `NG01902` | [信号表单中的孤立字段](/errors/NG01902)                                               |
+| `NG01904` | [信号表单中的孤立数组字段](/errors/NG01904)                                           |
 | `NG02200` | [缺少可迭代对象差异检测器](/errors/NG02200)                                           |
 | `NG02800` | [HttpClient 配置中的 JSONP 支持](/errors/NG02800)                                     |
 | `NG02802` | [HttpTransferCache 未传递请求头](/errors/NG02802)                                     |
 | `NG02825` | [Fetch 响应体超出了配置的限制](/errors/NG02825)                                       |
 | `NG05000` | [使用不受支持的 Zone.js 实例进行水合。](/errors/NG05000)                              |
+| `NG05101` | [未找到该事件的事件管理器插件](/errors/NG05101)                                        |
+| `NG05102` | [不支持的事件目标](/errors/NG05102)                                                    |
 | `NG05104` | [未找到根元素。](/errors/NG05104)                                                     |
 | `NG05106` | [未找到插入参考节点](/errors/NG05106)                                                 |
 | `NG05201` | [向 DomSanitizer 传入了不安全的资源 URL](/errors/NG05201)                             |

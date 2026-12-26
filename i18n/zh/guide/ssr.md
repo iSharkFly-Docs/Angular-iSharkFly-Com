@@ -571,7 +571,7 @@ withHttpTransferCacheOptions({
 });
 ```
 
-只有当 `POST` 请求是**幂等的**、并且可以安全地在服务器渲染和客户端渲染之间复用时，才使用这个选项。
+只有当 `POST` 请求是**幂等的**、并且可以安全地在服务器渲染和客户端渲染之间复用时，才使用这个选项。使用 `ArrayBuffer`、`Blob` 或 `FormData` 作为请求体的请求永远不会被缓存。
 
 ### `includeRequestsWithAuthHeaders`
 

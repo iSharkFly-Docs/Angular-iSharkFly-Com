@@ -312,7 +312,7 @@ npm install --save-dev typescript @types/node
 
 Then add a `tsconfig.json` that writes the output to `dist`, and that leaves out the test files.
 
-```json {header: "tsconfig.json"}
+```json [tsconfig.json]
 {
   "compilerOptions": {
     "target": "es2022",
@@ -470,7 +470,7 @@ After [compiling it](#building-the-builder), you can use it from a local folder 
 Use a relative path (starting with `./` or `../`) from the workspace root to the folder that contains the builder's `package.json`, in place of the package name.
 For a builder in the `my-builder` folder, the target looks like this.
 
-```json {header: "angular.json"}
+```json [angular.json]
 {
   "projects": {
     "builder-test": {

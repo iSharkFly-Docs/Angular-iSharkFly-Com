@@ -156,7 +156,7 @@ import {Router, RedirectCommand} from '@angular/router';
 
 @Component({
   selector: 'app-user-profile',
-  template: `...`,
+  template: `<p>Name: {{ userData.value()?.name }}</p>`,
 })
 export class UserProfile {
   private router = inject(Router);
@@ -165,7 +165,7 @@ export class UserProfile {
     loader: async () => {
       const response = await fetch('/api/user');
       if (response.status === 401) {
-        // 未授权时自动重定向到 /login
+        // 模板读取 `userData.value()` 时重定向到 /login
         throw new RedirectCommand(this.router.parseUrl('/login'));
       }
       return response.json();
@@ -173,6 +173,8 @@ export class UserProfile {
   });
 }
 ```
+
+组件的 `resource()` 会保存其加载器抛出的错误，并在读取 `value()` 时将其抛出，因此只有模板读取了该值，才会发生重定向。先检查 `hasValue()` 会阻止重定向，因为对于失败的资源，它返回 `false`。
 
 当抛出 `RedirectCommand` 时：
 
@@ -188,7 +190,7 @@ export class UserProfile {
 
 理解**视图层错误**和**导航管道错误**之间的区别会很有帮助：
 
-- **视图层错误**（错误边界）：发生在组件构造函数、依赖注入、生命周期钩子（lifecycle hook，如 `ngOnInit`）、模板表达式以及组件的 `resource()` 加载器中。这些错误会被 `RouterOutlet` 捕获，并显示 `errorComponent`。
+- **视图层错误**（错误边界）：发生在组件构造函数、依赖注入、生命周期钩子（lifecycle hook，如 `ngOnInit`）以及模板表达式中，包括读取失败的 `resource()` 的 `value()`。这些错误会被 `RouterOutlet` 捕获，并显示 `errorComponent`。
 - **导航管道错误**（`NavigationError`）：发生在路由激活之前，例如 `canActivate` / `canMatch` 守卫失败，或路由的 `resolve` 数据函数失败。这些错误会在到达出口之前中止导航过渡，可以使用 `withNavigationErrorHandler` 进行自定义处理。
 
 ::: info 注意

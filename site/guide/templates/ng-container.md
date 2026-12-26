@@ -106,7 +106,7 @@ export class Theme {
 ```
 
 ```html
-<ng-container theme="dark">
+<ng-container theme mode="dark">
   <profile-pic />
   <user-bio />
 </ng-container>

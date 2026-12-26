@@ -312,7 +312,7 @@ export class CustomRouteReuseStrategy implements RouteReuseStrategy {
   // ……其他方法
 
   shouldDestroyInjector(route: Route): boolean {
-    return !route.data['retainInjector'];
+    return !route.data?.['retainInjector'];
   }
 }
 ```

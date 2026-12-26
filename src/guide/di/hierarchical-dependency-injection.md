@@ -172,7 +172,7 @@ For `NgModule` based applications, Angular will search the `ModuleInjector` hier
 ## Resolution modifiers
 
 Angular's resolution behavior can be modified with `optional`, `self`, `skipSelf` and `host`.
-Import each of them from `@angular/core` and use each in the [`inject`](https://angular.dev/api/core/inject) configuration when you inject your service.
+Pass each of them as an option to [`inject`](https://angular.dev/api/core/inject) when you inject your service, for example `inject(FlowerService, {self: true})`.
 
 ### Types of modifiers
 

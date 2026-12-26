@@ -447,7 +447,7 @@ export class OpenClose {
 | [`state()`](https://angular.dev/api/animations/state) | 创建一组具名的 CSS 样式，在成功过渡到给定状态时应用。之后可以在其他动画函数中按名称引用该状态。                              |
 | `animate()`                       | 指定过渡的时间信息。`delay` 和 `easing` 为可选值。内部可以包含 `style()` 调用。                                                                            |
 | `transition()`                    | 定义两个具名状态之间的动画序列。使用数组语法。                                                                                                                                 |
-| `keyframes()`                     | 允许在指定的时间间隔内按顺序在样式之间变化。在 `animate()` 中使用。每个 `keyframe()` 中可以包含多个 `style()` 调用。使用数组语法。                       |
+| `keyframes()`                     | 允许在指定的时间间隔内按顺序在样式之间变化。在 `animate()` 中使用。每一步包含一个 `style()` 调用。使用数组语法。                       |
 | [`group()`](https://angular.dev/api/animations/group) | 指定一组要并行运行的动画步骤（*内部动画*）。只有在所有内部动画步骤都完成后，动画才会继续。在 `sequence()` 或 `transition()` 中使用。     |
 | `query()`                         | 在当前元素中查找一个或多个内部 HTML 元素。                                                                                                                                           |
 | `sequence()`                      | 指定一个依次逐个运行的动画步骤列表。                                                                                                                                  |
